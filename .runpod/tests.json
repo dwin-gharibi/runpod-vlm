@@ -1,0 +1,145 @@
+{
+  "tests": [
+    {
+      "name": "caption_single_image",
+      "input": {
+        "task": "caption",
+        "image_url": "https://ultralytics.com/images/bus.jpg",
+        "max_new_tokens": 64
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "caption_long_detailed_description",
+      "input": {
+        "task": "caption_long",
+        "image_url": "https://ultralytics.com/images/zidane.jpg",
+        "max_new_tokens": 192
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "vqa_bus_color",
+      "input": {
+        "task": "vqa",
+        "image_url": "https://ultralytics.com/images/bus.jpg",
+        "question": "What color is the bus?",
+        "max_new_tokens": 32
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "chat_multi_turn_one_image",
+      "input": {
+        "task": "chat",
+        "messages": [
+          {"role": "system", "content": "You are a careful visual analyst."},
+          {
+            "role": "user",
+            "content": [
+              {"type": "text", "text": "What is the main subject of this photo?"},
+              {"type": "image_url", "image_url": {"url": "https://ultralytics.com/images/bus.jpg"}}
+            ]
+          },
+          {"role": "assistant", "content": "A red double-decker bus."},
+          {"role": "user", "content": "Are there any people visible?"}
+        ],
+        "max_new_tokens": 96,
+        "temperature": 0.0
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "chat_two_images_compare",
+      "input": {
+        "task": "chat",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {"type": "text", "text": "Compare these two images. What is similar and what is different?"},
+              {"type": "image_url", "image_url": {"url": "https://ultralytics.com/images/bus.jpg"}},
+              {"type": "image_url", "image_url": {"url": "https://ultralytics.com/images/zidane.jpg"}}
+            ]
+          }
+        ],
+        "max_new_tokens": 192
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "grounding_locate_bus",
+      "input": {
+        "task": "grounding",
+        "image_url": "https://ultralytics.com/images/bus.jpg",
+        "target": "bus",
+        "max_new_tokens": 96
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "batch_requests_mixed_tasks",
+      "input": {
+        "requests": [
+          {
+            "task": "caption",
+            "image_url": "https://ultralytics.com/images/bus.jpg",
+            "max_new_tokens": 32
+          },
+          {
+            "task": "vqa",
+            "image_url": "https://ultralytics.com/images/zidane.jpg",
+            "question": "How many people are in this picture?",
+            "max_new_tokens": 32
+          }
+        ]
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "custom_max_new_tokens_short",
+      "input": {
+        "task": "vqa",
+        "image_url": "https://ultralytics.com/images/bus.jpg",
+        "question": "Describe the scene briefly.",
+        "max_new_tokens": 16,
+        "temperature": 0.0
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "quantize_4bit_caption",
+      "input": {
+        "task": "caption",
+        "image_url": "https://ultralytics.com/images/zidane.jpg",
+        "quantize": "4bit",
+        "max_new_tokens": 48
+      },
+      "timeout": 300000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {
+        "key": "VLM_MODEL",
+        "value": "Qwen/Qwen2-VL-2B-Instruct"
+      },
+      {
+        "key": "VLM_QUANTIZE",
+        "value": "none"
+      }
+    ],
+    "allowedCudaVersions": [
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0"
+    ]
+  }
+}

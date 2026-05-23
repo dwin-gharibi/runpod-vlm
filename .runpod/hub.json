@@ -1,0 +1,73 @@
+{
+  "title": "Runpod VLM (Vision-Language · Chat · Caption · VQA · Grounding)",
+  "description": "Serverless GPU vision-language model worker for chat-style image+text question answering (VQA), captioning, and grounding. OpenAI-style messages array with image content blocks. Supports LLaVA, Qwen2-VL, MiniCPM-V, Phi-3 Vision and InternVL — pick the backbone via VLM_MODEL. One model is loaded per worker; swaps require restart. Quantization (4-bit / 8-bit) is available via bitsandbytes.",
+  "type": "serverless",
+  "category": "multimodal",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 60,
+    "presets": [
+      {
+        "name": "Qwen2-VL 2B (Fast)",
+        "defaults": {
+          "VLM_MODEL": "Qwen/Qwen2-VL-2B-Instruct",
+          "VLM_QUANTIZE": "none",
+          "VLM_DTYPE": "auto"
+        }
+      },
+      {
+        "name": "Qwen2-VL 7B",
+        "defaults": {
+          "VLM_MODEL": "Qwen/Qwen2-VL-7B-Instruct",
+          "VLM_QUANTIZE": "none",
+          "VLM_DTYPE": "auto"
+        }
+      },
+      {
+        "name": "LLaVA-1.5 7B",
+        "defaults": {
+          "VLM_MODEL": "llava-hf/llava-1.5-7b-hf",
+          "VLM_QUANTIZE": "none",
+          "VLM_DTYPE": "auto"
+        }
+      },
+      {
+        "name": "MiniCPM-V 2.6",
+        "defaults": {
+          "VLM_MODEL": "openbmb/MiniCPM-V-2_6",
+          "VLM_QUANTIZE": "none",
+          "VLM_DTYPE": "auto"
+        }
+      },
+      {
+        "name": "Phi-3 Vision",
+        "defaults": {
+          "VLM_MODEL": "microsoft/Phi-3-vision-128k-instruct",
+          "VLM_QUANTIZE": "none",
+          "VLM_DTYPE": "auto"
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "VLM_MODEL",
+        "input": {
+          "name": "Model",
+          "type": "string",
+          "description": "HuggingFace repo id of the VLM (must be in the curated allow-list unless VLM_ALLOW_ANY=true).",
+          "default": "Qwen/Qwen2-VL-2B-Instruct"
+        }
+      },
+      {
+        "key": "VLM_QUANTIZE",
+        "input": {
+          "name": "Quantization",
+          "type": "string",
+          "description": "Weight quantization: 'none' (fp16/bf16), '4bit' (NF4 via bitsandbytes), or '8bit'.",
+          "default": "none"
+        }
+      }
+    ]
+  }
+}
