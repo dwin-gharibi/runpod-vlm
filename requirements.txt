@@ -1,0 +1,12 @@
+runpod
+transformers>=4.45.0
+torch
+torchvision
+accelerate
+Pillow
+numpy
+requests
+bitsandbytes
+sentencepiece
+qwen-vl-utils
+einops
